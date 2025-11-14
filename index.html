@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Super Resolution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background-color: #f7f7f7;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .image-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .image-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        img {
+            max-width: 256px;
+            height: auto;
+        }
+        .download-button {
+            margin-top: 10px;
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Super Resolution Generator</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="lr_image">Upload a Low Resolution Image:</label><br><br>
+        <input type="file" name="lr_image" id="lr_image" required><br><br>
+        <input type="submit" value="Enhance">
+    </form>
+
+    {% if lr_image and hr_image %}
+    <div class="image-container">
+        <div class="image-box">
+            <h3>Low Resolution</h3>
+            <img src="data:image/jpeg;base64,{{ lr_image }}" alt="Low Resolution Image">
+        </div>
+        <div class="image-box">
+            <h3>High Resolution</h3>
+            <img src="data:image/jpeg;base64,{{ hr_image }}" alt="High Resolution Image"><br>
+            <a class="download-button" href="data:image/jpeg;base64,{{ hr_image }}" download="high_res.jpg">Download HR Image</a>
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>
